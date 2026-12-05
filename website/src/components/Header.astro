@@ -6,67 +6,164 @@ interface Props {
 }
 
 const { activeNav = '' } = Astro.props;
+
+const navItems = [
+  { href: '/seasons/season-01', label: 'Season 1', key: 'season-01' },
+  { href: '/seasons/season-02', label: 'Season 2', key: 'season-02' },
+  { href: '/seasons/season-03', label: 'Season 3', key: 'season-03' },
+  { href: '/seasons/season-04', label: 'Season 4', key: 'season-04' },
+  { href: '/timeline', label: 'Timeline', key: 'timeline' },
+  { href: '/interesting-physics', label: 'Interesting Physics', key: 'physics' },
+  { href: '/guide', label: 'Guide', key: 'guide' },
+];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <a href={withBase('/')} class="brand-link">
-      <span class="brand-logo-icon">🌌</span>
+      <span class="brand-logo-icon" aria-hidden="true">🌌</span>
       <div class="brand-text">
         <span class="brand-title">The Story of Everything</span>
         <span class="brand-tagline">13.8 Billion Years &middot; One Causal Story</span>
       </div>
     </a>
 
-    <nav aria-label="Main Navigation">
+    <nav class="desktop-nav" aria-label="Main Navigation">
       <ul class="nav-links">
-        <li>
-          <a href={withBase('/seasons/season-01')} class:list={['nav-link', { active: activeNav === 'season-01' }]}>
-            Season 1
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/seasons/season-02')} class:list={['nav-link', { active: activeNav === 'season-02' }]}>
-            Season 2
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/seasons/season-03')} class:list={['nav-link', { active: activeNav === 'season-03' }]}>
-            Season 3
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/seasons/season-04')} class:list={['nav-link', { active: activeNav === 'season-04' }]}>
-            Season 4
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/timeline')} class:list={['nav-link', { active: activeNav === 'timeline' }]}>
-            Timeline
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/interesting-physics')} class:list={['nav-link', { active: activeNav === 'physics' }]}>
-            Interesting Physics
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/guide')} class:list={['nav-link', { active: activeNav === 'guide' }]}>
-            Guide
-          </a>
-        </li>
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={withBase(item.href)}
+              class:list={['nav-link', { active: activeNav === item.key }]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div class="header-actions">
-      <button id="search-open-btn" class="search-trigger-btn" aria-label="Search Chapters">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button id="search-open-btn" class="search-trigger-btn" type="button" data-open-search aria-label="Search Chapters">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <span>Search</span>
+        <span class="search-label">Search</span>
         <kbd class="search-kbd">Ctrl K</kbd>
+      </button>
+
+      <button
+        id="mobile-nav-toggle"
+        class="mobile-nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
       </button>
     </div>
   </div>
 </header>
+
+<!-- Mobile navigation drawer -->
+<div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+<nav
+  id="mobile-nav-panel"
+  class="mobile-nav-panel"
+  aria-label="Mobile Navigation"
+  hidden
+>
+  <div class="mobile-nav-header">
+    <span class="mobile-nav-title">Navigate</span>
+    <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <ul class="mobile-nav-links">
+    <li>
+      <a href={withBase('/')} class:list={['mobile-nav-link', { active: !activeNav }]}>
+        Home
+      </a>
+    </li>
+    {navItems.map((item) => (
+      <li>
+        <a
+          href={withBase(item.href)}
+          class:list={['mobile-nav-link', { active: activeNav === item.key }]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  function initMobileNav() {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    const closeBtn = document.getElementById('mobile-nav-close');
+
+    if (!toggle || !panel || !backdrop) return;
+    if (toggle.dataset.navBound === 'true') return;
+    toggle.dataset.navBound = 'true';
+
+    function openMenu() {
+      panel.hidden = false;
+      backdrop.hidden = false;
+      void panel.offsetWidth;
+      panel.classList.add('open');
+      backdrop.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('mobile-nav-open');
+    }
+
+    function closeMenu() {
+      panel.classList.remove('open');
+      backdrop.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('mobile-nav-open');
+      window.setTimeout(() => {
+        if (!panel.classList.contains('open')) {
+          panel.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 220);
+    }
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    closeBtn?.addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+      }
+    });
+
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => {
+      if (e.matches) closeMenu();
+    });
+  }
+
+  initMobileNav();
+  document.addEventListener('astro:page-load', initMobileNav);
+</script>
