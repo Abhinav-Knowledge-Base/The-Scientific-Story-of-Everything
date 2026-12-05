@@ -23,9 +23,9 @@ if (!seasonData) {
   description={seasonData.description}
   activeNav={seasonData.slug}
 >
-  <div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+  <div class="container page-section">
     <!-- Breadcrumb -->
-    <nav style="display: flex; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+    <nav class="breadcrumb-nav">
       <a href={withBase('/')} style="color: var(--text-muted);">Home</a>
       <span>/</span>
       <span>Volumes</span>
@@ -35,19 +35,20 @@ if (!seasonData) {
 
     <!-- Season Hero Banner -->
     <div
-      style={`background: linear-gradient(135deg, rgba(12, 17, 29, 0.9) 0%, rgba(6, 8, 14, 0.95) 100%); border: 1px solid var(--border-subtle); border-left: 4px solid ${seasonData.color}; border-radius: 16px; padding: 40px; margin-bottom: 50px;`}
+      class="page-banner season-hero-banner"
+      style={`border-left: 4px solid ${seasonData.color};`}
     >
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
         <span class="season-number-badge" style={`color: ${seasonData.accent}`}>Volume {seasonData.number}</span>
         <span style="font-size: 1.4rem;">{seasonData.icon}</span>
         <span style="font-size: 0.85rem; color: var(--text-muted);">&middot; {seasonData.episodeCount} Chapters</span>
       </div>
 
-      <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
+      <h1 style="font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 3.2rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
         {seasonData.title}
       </h1>
 
-      <p style={`font-size: 1.2rem; color: ${seasonData.accent}; font-weight: 600; margin-bottom: 16px;`}>
+      <p style={`font-size: clamp(1rem, 2.5vw, 1.2rem); color: ${seasonData.accent}; font-weight: 600; margin-bottom: 16px;`}>
         {seasonData.tagline}
       </p>
 
@@ -58,8 +59,8 @@ if (!seasonData) {
 
     <!-- Episodes Grid -->
     <div>
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-        <h2 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: #fff;">
+      <div class="section-header-row">
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; color: #fff;">
           All Chapters in Volume {seasonData.number}
         </h2>
         <span style="font-size: 0.85rem; color: var(--text-muted);">
@@ -67,11 +68,11 @@ if (!seasonData) {
         </span>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+      <div class="responsive-grid">
         {seasonData.episodes.map((ep) => (
           <a
             href={withBase(`/episodes/${ep.seasonSlug}/${ep.slug}`)}
-            style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; text-decoration: none; transition: all 0.25s ease;"
+            style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: clamp(16px, 3vw, 24px); display: flex; flex-direction: column; text-decoration: none; transition: all 0.25s ease;"
             class="season-ep-card"
           >
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">

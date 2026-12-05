@@ -13,23 +13,23 @@ const { html, toc } = parseMarkdown(raw);
   description="Master cross-season continuity and baton verification matrix for all 106 chapters."
   activeNav="continuity"
 >
-  <div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+  <div class="container page-section">
     <!-- Breadcrumb -->
-    <nav style="display: flex; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+    <nav class="breadcrumb-nav">
       <a href={withBase('/')} style="color: var(--text-muted);">Home</a>
       <span>/</span>
       <span style="color: var(--text-primary);">Continuity Audit</span>
     </nav>
 
     <!-- Header Banner -->
-    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; margin-bottom: 40px;">
+    <div class="page-banner">
       <div class="hero-badge" style="margin-bottom: 16px;">
         <span>Verification Audit</span>
       </div>
-      <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
+      <h1 style="font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
         Continuity &amp; Baton Matrix
       </h1>
-      <p style="font-size: 1.1rem; color: var(--gold-primary); font-family: var(--font-display); font-weight: 600; margin-bottom: 16px;">
+      <p style="font-size: clamp(1rem, 2.5vw, 1.1rem); color: var(--gold-primary); font-family: var(--font-display); font-weight: 600; margin-bottom: 16px;">
         Phase 3 Canonical Archive Verification &middot; 100% Causal Consistency
       </p>
       <p style="max-width: 800px; font-size: 1rem; color: var(--text-secondary); line-height: 1.7;">

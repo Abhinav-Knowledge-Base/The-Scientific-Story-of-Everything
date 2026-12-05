@@ -13,23 +13,23 @@ const { html, toc } = parseMarkdown(raw);
   description="Chronological reference across all four seasons of The Story of Everything, zooming from cosmic deep time to human history."
   activeNav="timeline"
 >
-  <div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+  <div class="container page-section">
     <!-- Breadcrumb -->
-    <nav style="display: flex; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+    <nav class="breadcrumb-nav">
       <a href={withBase('/')} style="color: var(--text-muted);">Home</a>
       <span>/</span>
       <span style="color: var(--text-primary);">Master Cross-Season Timeline</span>
     </nav>
 
     <!-- Header Banner -->
-    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; margin-bottom: 40px;">
+    <div class="page-banner">
       <div class="hero-badge" style="margin-bottom: 16px;">
         <span>Chronological Blueprint</span>
       </div>
-      <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
+      <h1 style="font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 12px;">
         Master Cross-Season Timeline
       </h1>
-      <p style="font-size: 1.1rem; color: var(--gold-primary); font-family: var(--font-display); font-weight: 600; margin-bottom: 16px;">
+      <p style="font-size: clamp(1rem, 2.5vw, 1.1rem); color: var(--gold-primary); font-family: var(--font-display); font-weight: 600; margin-bottom: 16px;">
         13.8 Billion Years to the Cosmic End
       </p>
       <p style="max-width: 800px; font-size: 1rem; color: var(--text-secondary); line-height: 1.7;">
@@ -38,7 +38,7 @@ const { html, toc } = parseMarkdown(raw);
     </div>
 
     <!-- Visual Infographic Reference Gallery -->
-    <div style="margin-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+    <div class="responsive-grid" style="margin-bottom: 40px;">
       <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden;">
         <a href={withBase('/assets/images/infographics/cosmic-hierarchy.png')} target="_blank" rel="noopener noreferrer">
           <img
@@ -48,9 +48,9 @@ const { html, toc } = parseMarkdown(raw);
             loading="lazy"
           />
         </a>
-        <div style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div class="infographic-card-footer">
           <span style="font-weight: 600; font-size: 0.9rem; color: #fff;">Cosmic Hierarchy: Zero to Universe</span>
-          <a href={withBase('/assets/images/infographics/cosmic-hierarchy.png')} target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--gold-primary);">
+          <a href={withBase('/assets/images/infographics/cosmic-hierarchy.png')} target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--gold-primary); flex-shrink: 0;">
             🔍 Full Infographic
           </a>
         </div>
@@ -65,9 +65,9 @@ const { html, toc } = parseMarkdown(raw);
             loading="lazy"
           />
         </a>
-        <div style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div class="infographic-card-footer">
           <span style="font-weight: 600; font-size: 0.9rem; color: #fff;">The Invisible Universe: Dark Energy &amp; Matter</span>
-          <a href={withBase('/assets/images/infographics/invisible-universe.png')} target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--gold-primary);">
+          <a href={withBase('/assets/images/infographics/invisible-universe.png')} target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--gold-primary); flex-shrink: 0;">
             🔍 Full Infographic
           </a>
         </div>
